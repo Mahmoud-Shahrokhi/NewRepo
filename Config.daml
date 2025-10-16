@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ArcGIS defaultAssembly="Extention30.dll"
+        defaultNamespace="Extention30"
+        xmlns="http://schemas.esri.com/DADF/Registry"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://schemas.esri.com/DADF/Registry file:///D:/Program%20Files/ArcGIS/bin/ArcGIS.Desktop.Framework.xsd">
+
+	<AddInInfo id="{074f5354-3709-4c23-9309-184f0de516b1}" version="1.0" desktopVersion="3.5.57366">
+		<Name>Extention30</Name>
+		<Description>Extention30 description</Description>
+		<Image>Images\AddinDesktop32.png</Image>
+		<Author>Admin</Author>
+		<Company>Acme</Company>
+		<Date>10/4/2025 8:10:01 AM</Date>
+		<Subject>Framework</Subject>
+	</AddInInfo>
+
+	<modules>
+		<insertModule id="Extention30_Module" className="Module1" autoLoad="false" caption="Module1">
+			<tabs>
+				<tab id="Extention30_Tab1" caption=" شرکت گاز کردستان" keytip="T">
+					<group refID="Extention30_Group1"/>
+				</tab>
+			</tabs>
+
+			<groups>
+				<group id="Extention30_Group1" caption="سامانه قابلیت اطمینان " appearsOnAddInTab="true" keytip="G">
+					<button refID="Extention30_Button1"/>
+				</group>
+			</groups>
+
+			<controls>
+				<button id="Extention30_Button1" caption="محاسبات هیدرولیک" className="NetworkComponentsButton" keytip="B" >
+					<tooltip heading="محاسبات هیدرولیک">
+						باز کردن فرم مدیریت اجزاء شبکه
+						<disabledText />
+					</tooltip>
+					<content>
+						<largeImage>Images\AddinDesktop32.png</largeImage>
+					</content>
+				</button>
+			</controls>
+
+		</insertModule>
+	</modules>
+
+</ArcGIS>

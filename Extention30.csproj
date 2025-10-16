@@ -1,0 +1,48 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <NoWarn>CA1416</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="Extention30\**" />
+    <EmbeddedResource Remove="Extention30\**" />
+    <None Remove="Extention30\**" />
+    <Page Remove="Extention30\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="Config.daml" />
+    <None Remove="Images\LOGO.png" />
+    <None Remove="LOGO.png" />
+    <None Remove="Resources\LOGO.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Config.daml" />    
+    <Content Include="Images\AddInDesktop16.png" />
+    <Content Include="Images\AddInDesktop32.png" />
+    <Content Include="DarkImages\AddInDesktop16.png" />
+    <Content Include="DarkImages\AddInDesktop32.png" />    
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Properties\launchSettings.json" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="ClosedXML" Version="0.105.0" />
+    <PackageReference Include="EPPlus" Version="8.2.1" />
+    <PackageReference Include="Esri.ArcGISPro.Extensions30" Version="3.5.0.57366" />
+    <!-- <PackageReference Include="ArcGIS.Desktop.Framework" Version="3.5.0.57366" /> -->
+    <PackageReference Include="ExcelDataReader" Version="3.8.0" />
+    <PackageReference Include="ExcelDataReader.DataSet" Version="3.8.0" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+    <PackageReference Include="Parquet.Net" Version="5.2.0" />
+  </ItemGroup>
+  <ItemGroup>
+  <Resource Include="Images\LOGO.png" />
+  <Resource Include="LOGO.png" />
+  <Resource Include="Resources\LOGO.png" />
+  </ItemGroup>
+   <Import Project="D:\Program Files\ArcGIS\bin\Esri.ProApp.SDK.Desktop.targets" Condition="Exists('D:\Program Files\ArcGIS\bin\Esri.ProApp.SDK.Desktop.targets') AND !Exists('Esri.ArcGISPro.Extensions.targets')" />
+</Project>

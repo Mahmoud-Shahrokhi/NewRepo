@@ -1,0 +1,196 @@
+﻿<pro:ProWindow x:Class="Extention30.FrmOptimization"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:pro="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.Desktop.Framework"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="ویرایش اطلاعات شبکه تغذیه و توزیع گاز طبیعی" 
+        Height="700" Width="900"
+        WindowStartupLocation="CenterOwner"
+        FontFamily="B Nazanin" FontSize="14"
+        FlowDirection="RightToLeft" Foreground="#FFF3EBEB">
+
+    <pro:ProWindow.Resources>
+        <ResourceDictionary>
+            <!-- اضافه کردن استایل‌های جهانی -->
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="GlobalStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </pro:ProWindow.Resources>
+
+    <pro:ProWindow.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="DodgerBlue" Offset="0"/>
+            <GradientStop Color="#FF048B00" Offset="1"/>
+            <GradientStop Color="#FF1BE91E" Offset="0.084"/>
+            <GradientStop Color="#FF10294A" Offset="0.932"/>
+        </LinearGradientBrush>
+    </pro:ProWindow.Background>
+
+    <DockPanel LastChildFill="True">
+        <!-- نوار عنوان سفارشی -->
+        <Grid DockPanel.Dock="Top" Height="40" Background="Transparent">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- دکمه‌های تغییر اندازه فونت -->
+            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                <Button x:Name="BtnFontDecrease" Content="A-" Width="30" Height="25" 
+                Background="LightBlue" ToolTip="کوچک کردن متن" Click="BtnFontDecrease_Click"/>
+                <Button x:Name="BtnFontReset" Content="A" Width="30" Height="25" 
+                Background="LightGreen" ToolTip="اندازه پیش‌فرض متن" Margin="5,0" Click="BtnFontReset_Click"/>
+                <Button x:Name="BtnFontIncrease" Content="A+" Width="30" Height="25" 
+                Background="LightSalmon" ToolTip="بزرگ کردن متن" Click="BtnFontIncrease_Click"/>
+            </StackPanel>
+
+            <!-- عنوان پنجره -->
+            <TextBlock Grid.Column="1" Text="ویرایش اطلاعات شبکه تغذیه و توزیع گاز طبیعی" 
+                   VerticalAlignment="Center" HorizontalAlignment="Center"
+                   FontWeight="Bold" FontSize="16" Foreground="#FF230707"/>
+        </Grid>
+
+        <!-- محتوای اصلی با اسکرول -->
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+            <StackPanel x:Name="MainPanel" Orientation="Vertical" Margin="10">
+                <!-- ردیف نقاط مصرف -->
+                <Border Style="{StaticResource RowBorderStyle}">
+                    <StackPanel>
+                        <Button x:Name="BtnFittings" Content="راهکارهای بهبود قابلیت اطمینان شبکه" Style="{StaticResource BaseButtonStyle}"
+                                Background="#FF0F1CE6" Click="ToggleRowVisibility" Tag="FittingsRow"
+                                ToolTip="نمایش/پنهان‌سازی بخش راهکارها" Foreground="#FFEFE5E5"/>
+
+                        <StackPanel x:Name="FittingsRow" Orientation="Vertical" Margin="10" Visibility="Collapsed">
+                            <!-- نوار دکمه‌ها و کنترل‌ها -->
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                <!-- دکمه‌های اصلی -->
+                                <Button x:Name="BtnB20" Content="انتخاب فایل" Style="{StaticResource BaseButtonStyle}"
+                                        Background="LightGreen" Click="SelectExcel_Click" Tag="Fittings"
+                                        ToolTip="انتخاب فایل اکسل راهکارها" Margin="0,0,5,0"/>
+
+                                <Button x:Name="BtnB21" Content="ایجاد فایل" Style="{StaticResource BaseButtonStyle}"
+                                        Background="LightYellow" Click="CreateExcel_Click" Tag="Fittings"
+                                        ToolTip="ایجاد فایل اکسل جدید" Margin="0,0,5,0"/>
+
+                                <Button x:Name="BtnB22" Content="📂" Width="30" Height="30" 
+                                        Background="LightBlue" Click="OpenExcel_Click" Tag="Fittings"
+                                        ToolTip="باز کردن فایل اکسل" Margin="0,0,5,0"/>
+
+                                <Button x:Name="BtnB23" Content="⎘" Width="30" Height="30" 
+                                        Background="LightGray" Click="CopyPath_Click" Tag="Fittings"
+                                        ToolTip="کپی آدرس فایل" Margin="0,0,5,0"/>
+
+                                <Button x:Name="BtnB24" Content="🗑" Width="30" Height="30" 
+                                        Background="LightCoral" Click="DeleteExcel_Click" Tag="Fittings"
+                                        ToolTip="حذف فایل" Margin="0,0,5,0"/>
+
+                                <!-- ComboBox برای انتخاب شیت -->
+                                <ComboBox x:Name="CmbFittingsSheets" Style="{StaticResource BaseComboBoxStyle}"
+                                          SelectionChanged="SheetSelectionChanged" Tag="Fittings"
+                                          Visibility="Collapsed"/>
+                            </StackPanel>
+
+                            <TextBox x:Name="TxtFittingsPath" Style="{StaticResource BaseTextBoxStyle}" Visibility="Collapsed"/>
+
+                            <DataGrid x:Name="DgFittingsContent" Style="{StaticResource BaseDataGridStyle}" 
+                                      Visibility="Collapsed" Margin="0,10,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- ردیف تاریخچه مصرف -->
+                <Border Style="{StaticResource RowBorderStyle}">
+                    <StackPanel>
+                        <Button x:Name="BtnPipes" Content="ارزیابی عملیاتی پیاده‌سازی راهکارها" Style="{StaticResource BaseButtonStyle}"
+                                Background="#FFFAB687" Click="ToggleRowVisibility" Tag="PipesRow"
+                                ToolTip="نمایش/پنهان‌سازی بخش ارزیابی فنی"/>
+
+                        <StackPanel x:Name="PipesRow" Orientation="Vertical" Margin="10" Visibility="Collapsed">
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                <Button x:Name="BtnB25" Content="انتخاب فایل" Style="{StaticResource BaseButtonStyle}"
+                                        Background="LightGreen" Click="SelectExcel_Click" Tag="Pipes"
+                                        ToolTip="انتخاب فایل اکسل تاریخچه مصرف" Margin="0,0,5,0"/>
+
+                                <Button x:Name="BtnB26" Content="ایجاد فایل" Style="{StaticResource BaseButtonStyle}"
+                                        Background="LightYellow" Click="CreateExcel_Click" Tag="Pipes"
+                                        ToolTip="ایجاد فایل اکسل جدید" Margin="0,0,5,0"/>
+
+                                <Button x:Name="BtnB27" Content="📂" Width="30" Height="30" 
+                                        Background="LightBlue" Click="OpenExcel_Click" Tag="Pipes"
+                                        ToolTip="باز کردن فایل اکسل" Margin="0,0,5,0"/>
+
+                                <Button x:Name="BtnB28" Content="⎘" Width="30" Height="30" 
+                                        Background="LightGray" Click="CopyPath_Click" Tag="Pipes"
+                                        ToolTip="کپی آدرس فایل" Margin="0,0,5,0"/>
+
+                                <Button x:Name="BtnB29" Content="🗑" Width="30" Height="30" 
+                                        Background="LightCoral" Click="DeleteExcel_Click" Tag="Pipes"
+                                        ToolTip="حذف فایل" Margin="0,0,5,0"/>
+
+                                <ComboBox x:Name="CmbPipesSheets" Style="{StaticResource BaseComboBoxStyle}"
+                                          SelectionChanged="SheetSelectionChanged" Tag="Pipes"
+                                          Visibility="Collapsed"/>
+                            </StackPanel>
+
+                            <TextBox x:Name="TxtPipesPath" Style="{StaticResource BaseTextBoxStyle}" Visibility="Collapsed"/>
+
+                            <DataGrid x:Name="DgPipesContent" Style="{StaticResource BaseDataGridStyle}" 
+                                      Visibility="Collapsed" Margin="0,10,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- ردیف ارزیابی اقتصادی -->
+                <Border Style="{StaticResource RowBorderStyle}">
+                    <StackPanel>
+                        <Button x:Name="BtnConsumption" Content="ارزیابی اقتصادی پیاده‌سازی راهکارها" Style="{StaticResource BaseButtonStyle}"
+                                Background="#FFBFFA87" Click="ToggleRowVisibility" Tag="ConsumptionRow"
+                                ToolTip="نمایش/پنهان‌سازی بخش ارزیابی اقتصادی"/>
+
+                        <StackPanel x:Name="ConsumptionRow" Orientation="Vertical" Margin="10" Visibility="Collapsed">
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                <Button x:Name="BtnB30" Content="انتخاب فایل" Style="{StaticResource BaseButtonStyle}"
+                                        Background="LightGreen" Click="SelectExcel_Click" Tag="Consumption"
+                                        ToolTip="انتخاب فایل اکسل ارزیابی اقتصادی" Margin="0,0,5,0"/>
+
+                                <Button x:Name="BtnB31" Content="ایجاد فایل" Style="{StaticResource BaseButtonStyle}"
+                                        Background="LightYellow" Click="CreateExcel_Click" Tag="Consumption"
+                                        ToolTip="ایجاد فایل اکسل جدید" Margin="0,0,5,0"/>
+
+                                <Button x:Name="BtnB32" Content="📂" Width="30" Height="30" 
+                                        Background="LightBlue" Click="OpenExcel_Click" Tag="Consumption"
+                                        ToolTip="باز کردن فایل اکسل" Margin="0,0,5,0"/>
+
+                                <Button x:Name="BtnB33" Content="⎘" Width="30" Height="30" 
+                                        Background="LightGray" Click="CopyPath_Click" Tag="Consumption"
+                                        ToolTip="کپی آدرس فایل" Margin="0,0,5,0"/>
+
+                                <Button x:Name="BtnB34" Content="🗑" Width="30" Height="30" 
+                                        Background="LightCoral" Click="DeleteExcel_Click" Tag="Consumption"
+                                        ToolTip="حذف فایل" Margin="0,0,5,0"/>
+
+                                <ComboBox x:Name="CmbConsumptionSheets" Style="{StaticResource BaseComboBoxStyle}"
+                                          SelectionChanged="SheetSelectionChanged" Tag="Consumption"
+                                          Visibility="Collapsed"/>
+                            </StackPanel>
+
+                            <TextBox x:Name="TxtConsumptionPath" Style="{StaticResource BaseTextBoxStyle}" Visibility="Collapsed"/>
+
+                            <DataGrid x:Name="DgConsumptionContent" Style="{StaticResource BaseDataGridStyle}" 
+                                      Visibility="Collapsed" Margin="0,10,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <Button x:Name="BtnExit" Content="خروج" Style="{StaticResource BaseButtonStyle}"
+                        Background="Red" Foreground="White" FontWeight="Bold" Width="588"
+                        Click="BtnExit_Click" ToolTip="بستن پنجره"/>
+
+                <!-- دکمه خروج -->
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</pro:ProWindow>

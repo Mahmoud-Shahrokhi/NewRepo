@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "Extention30": {
+      "commandName": "Executable",
+      "executablePath": "D:\\Program Files\\ArcGIS\\bin\\ArcGISPro.exe"
+    }
+  }
+}
